@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de paiement</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f0f4f8; font-family: 'Segoe UI', Arial, sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f0f4f8; padding: 30px 0;">
+  <tr>
+    <td align="center">
+      <table width="580" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:12px; overflow:hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+
+        <!-- HEADER -->
+        <tr>
+          <td style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); padding: 40px 40px 35px 40px; text-align:center;">
+            <div style="font-size: 48px; margin-bottom: 10px;">✅</div>
+            <h1 style="color:#ffffff; margin:0; font-size:26px; font-weight:700; letter-spacing:-0.5px;">
+              Paiement confirmé !
+            </h1>
+            <p style="color:rgba(255,255,255,0.85); margin:8px 0 0 0; font-size:15px;">
+              Votre location a bien été enregistrée.
+            </p>
+          </td>
+        </tr>
+
+        <!-- GREETING -->
+        <tr>
+          <td style="padding: 30px 40px 0 40px;">
+            <p style="margin:0; font-size:15px; color:#374151;">
+              Bonjour <strong>{{ user.get_full_name|default:user.email }}</strong>,
+            </p>
+            <p style="margin:10px 0 0 0; font-size:15px; color:#6b7280; line-height:1.6;">
+              Merci ! Votre paiement a été traité avec succès. Ci-dessous le récapitulatif de votre commande.
+            </p>
+          </td>
+        </tr>
+
+        <!-- AMOUNT HIGHLIGHT BOX -->
+        <tr>
+          <td style="padding: 25px 40px 10px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background: linear-gradient(135deg, #ede9fe, #ddd6fe); border-radius:10px; padding: 25px;">
+              <tr>
+                <td style="text-align:center;">
+                  <p style="margin:0; font-size:13px; color:#6d28d9; text-transform:uppercase; letter-spacing:1px; font-weight:600;">Montant Total Payé</p>
+                  <p style="margin:8px 0 0 0; font-size:42px; font-weight:800; color:#4f46e5;">
+                    {{ location.montant_ttc }} DT
+                  </p>
+                  <p style="margin:6px 0 0 0; font-size:13px; color:#7c3aed;">
+                    dont caution bloquée : {{ location.montant_caution }} DT
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- ORDER INFO -->
+        <tr>
+          <td style="padding: 25px 40px 10px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9fafb; border-radius:8px; padding:20px;">
+              <tr>
+                <td style="font-size:13px; color:#6b7280; padding-bottom:8px;">
+                  <strong style="color:#374151;">Numéro de commande</strong><br>
+                  <span style="font-family:monospace; font-size:14px; color:#4f46e5;">
+                    {% if facture %}{{ facture.numero }}{% else %}#{{ location.id }}{% endif %}
+                  </span>
+                </td>
+                <td style="font-size:13px; color:#6b7280; padding-bottom:8px; text-align:right;">
+                  <strong style="color:#374151;">Date de paiement</strong><br>
+                  {{ location.date_paiement|date:"d/m/Y à H:i" }}
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size:13px; color:#6b7280; padding-top:8px; border-top:1px solid #e5e7eb;">
+                  <strong style="color:#374151;">Méthode de paiement</strong><br>
+                  {{ location.get_paiement_methode_display|default:"Carte bancaire (Stripe)" }}
+                </td>
+                <td style="font-size:13px; color:#6b7280; padding-top:8px; border-top:1px solid #e5e7eb; text-align:right;">
+                  <strong style="color:#374151;">Période de location</strong><br>
+                  {{ location.date_debut }} → {{ location.date_fin }}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- ITEMS TABLE -->
+        <tr>
+          <td style="padding: 20px 40px 10px 40px;">
+            <h3 style="margin:0 0 12px 0; font-size:14px; color:#6b7280; text-transform:uppercase; letter-spacing:1px;">Détail des équipements</h3>
+            <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <thead>
+                <tr style="background-color:#f3f4f6;">
+                  <th style="text-align:left; padding:10px 12px; font-size:12px; color:#6b7280; font-weight:600; border-radius:6px 0 0 6px;">Équipement</th>
+                  <th style="text-align:center; padding:10px 12px; font-size:12px; color:#6b7280; font-weight:600;">Qté</th>
+                  <th style="text-align:right; padding:10px 12px; font-size:12px; color:#6b7280; font-weight:600; border-radius:0 6px 6px 0;">Sous-total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in items %}
+                <tr>
+                  <td style="padding:12px 12px; border-bottom:1px solid #f3f4f6; font-size:14px; color:#374151;">
+                    {{ item.equipement.nom }}
+                  </td>
+                  <td style="padding:12px; border-bottom:1px solid #f3f4f6; font-size:14px; color:#374151; text-align:center;">
+                    {{ item.quantite }}
+                  </td>
+                  <td style="padding:12px; border-bottom:1px solid #f3f4f6; font-size:14px; font-weight:600; color:#374151; text-align:right;">
+                    {{ item.sous_total }} DT
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="3" style="padding:12px; font-size:14px; color:#9ca3af; text-align:center;">Aucun équipement listé.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </td>
+        </tr>
+
+        <!-- FINANCIAL SUMMARY -->
+        <tr>
+          <td style="padding: 10px 40px 25px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0">
+              {% if location.frais_livraison > 0 %}
+              <tr>
+                <td style="padding:5px 0; font-size:14px; color:#6b7280; text-align:right;">Frais de livraison</td>
+                <td style="padding:5px 0; font-size:14px; color:#374151; text-align:right; width:120px;">{{ location.frais_livraison }} DT</td>
+              </tr>
+              {% endif %}
+              {% if remise_valeur > 0 %}
+              <tr>
+                <td style="padding:5px 0; font-size:14px; color:#059669; text-align:right;">Remise ({{ location.remise_appliquee }}%)</td>
+                <td style="padding:5px 0; font-size:14px; color:#059669; text-align:right; width:120px;">-{{ remise_valeur }} DT</td>
+              </tr>
+              {% endif %}
+              <tr>
+                <td style="padding:5px 0; font-size:14px; color:#6b7280; text-align:right;">Sous-total HT</td>
+                <td style="padding:5px 0; font-size:14px; color:#374151; text-align:right; width:120px;">{{ location.montant_ht }} DT</td>
+              </tr>
+              <tr>
+                <td style="padding:5px 0; font-size:14px; color:#6b7280; text-align:right;">TVA ({{ location.taux_tva }}%)</td>
+                <td style="padding:5px 0; font-size:14px; color:#374151; text-align:right; width:120px;">{{ location.montant_tva }} DT</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0 5px 0; border-top:2px solid #e5e7eb; font-size:16px; font-weight:700; color:#111827; text-align:right;">TOTAL TTC</td>
+                <td style="padding:10px 0 5px 0; border-top:2px solid #e5e7eb; font-size:16px; font-weight:700; color:#4f46e5; text-align:right; width:120px;">{{ location.montant_ttc }} DT</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- INFO NOTE -->
+        <tr>
+          <td style="padding: 0 40px 30px 40px;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#fffbeb; border-left:4px solid #f59e0b; border-radius:0 6px 6px 0; padding:15px 20px;">
+              <tr>
+                <td style="font-size:13px; color:#92400e; line-height:1.6;">
+                  <strong>⚠️ Note :</strong> Une caution de <strong>{{ location.montant_caution }} DT</strong> a été bloquée sur votre moyen de paiement. Elle sera libérée au retour de l'équipement sans incident.
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- FOOTER -->
+        <tr>
+          <td style="background-color:#f9fafb; padding:25px 40px; text-align:center; border-top:1px solid #e5e7eb;">
+            <p style="margin:0; font-size:13px; color:#9ca3af;">
+              Des questions ? Contactez notre équipe à <a href="mailto:support@isolutions.tn" style="color:#4f46e5; text-decoration:none;">support@isolutions.tn</a>
+            </p>
+            <p style="margin:8px 0 0 0; font-size:12px; color:#d1d5db;">
+              © 2026 ISOLUTIONS — Gestion d'équipements informatiques
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

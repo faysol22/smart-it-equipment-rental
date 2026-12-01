@@ -1,0 +1,48 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python / Django
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.sqlite3
+celerybeat-schedule*
+*.log
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# User uploaded files and private documents
+smart-it-equipment-rental-Back/media/documents/
+smart-it-equipment-rental-Back/media/profiles/
+smart-it-equipment-rental-Back/media/contestations/
+
+# Other uploaded media (review before publishing)
+smart-it-equipment-rental-Back/media/

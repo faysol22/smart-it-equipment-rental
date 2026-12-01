@@ -1,278 +1,138 @@
-# smart-it-equipment-rental
-Intelligent platform for internal and external IT equipment rental.
-# 🖥️ IT Park — Smart IT Equipment Rental Platform
+# 🖥️ IT Park — Plateforme Hybride Intelligente de Location des Équipements Informatiques
 
-> **Une plateforme intelligente de gestion et de location d'équipements informatiques.**  
-> Gestion interne des équipements pour les employés et location externe pour les clients — **Projet de Fin d'Études (PFE), 2026**.
+> **Une seule plateforme, deux logiques métiers, gérées intelligemment.**  
+> *Gestion Interne Gratuite (Employés) & Location Externe Contractuelle Payante (Clients) — PFE 2026*
 
 ---
 
-## 📌 Présentation du Projet
+## 📌 Concept Global
 
-**IT Park** est une application web de gestion de parc informatique qui centralise la gestion, la réservation, la location et le suivi des équipements informatiques.
+**IT Park** est une plateforme web complète et intelligente permettant à une entreprise de gérer et rentabiliser son parc informatique à travers **deux axes complémentaires** unifiés au sein d'un même système :
 
-La plateforme repose sur deux axes complémentaires :
-
-- **Location interne (Employés)** : gestion des prêts d'équipements destinés aux employés, avec suivi des réservations, validation des demandes, retours et maintenance.
-- **Location externe (Clients)** : location d'équipements à des clients particuliers ou professionnels, avec devis, contrats, paiement, facturation et gestion des pénalités.
-
-L'objectif est d'optimiser l'utilisation du parc informatique, d'améliorer le suivi des équipements et de simplifier les processus de gestion grâce à des fonctionnalités intelligentes et automatisées.
+1. **Axe 1 — Location Interne (Employés – Gratuite)** : Optimisation de l'utilisation du parc informatique interne avec contrôle des durées, validation intelligente basée sur le score de fiabilité, suivi par QR Code et gestion de la maintenance.
+2. **Axe 2 — Location Externe (Clients – Payante)** : Monétisation d'une partie du parc auprès de clients externes (particuliers et entreprises) avec devis dynamique, contrat numérique avec signature électronique manuscrite, paiement Stripe, gestion de caution, facturation automatique et suivi des pénalités.
 
 ---
 
-## 🚀 Fonctionnalités
+## 🚀 Fonctionnalités Principales
 
-### 🏢 1. Gestion des Locations Internes
+### 🏢 Axe 1 : Location Interne (Employés)
+- **Catalogue & Disponibilité temps réel** : Ordinateurs portables, tablettes, projecteurs, équipements réseau, etc., avec fiches techniques, photos et statut en temps réel (`DISPONIBLE`, `RESERVE`, `EN_LOCATION`, `MAINTENANCE`, `HORS SERVICE`).
+- **Processus de demande & validation intelligente** :
+  - Validation automatique ou manuelle selon la disponibilité et le **score de fiabilité** de l'employé.
+  - Calendrier de réservation et détection de conflits.
+- **Alertes automatiques (Celery Beat)** : Rappels avant expiration (`48h`, `24h`, `Jour J`) et alertes de retard (`J+1`, `J+3`, `J+7`) via Email et WebSocket (notifications en temps réel).
+- **Contrôle physique par QR Code** : Scan QR à la restitution, checklist de validation, upload de photos et mise à jour automatique du statut et du compteur d'utilisation.
+- **Maintenance & Diagnostic** : Déclaration d'incidents, génération de rapports de dégradation, workflow technicien (diagnostic, coût, pièces de rechange, garantie) et validation par le Responsable IT.
 
-- Catalogue des équipements avec fiches techniques, images et disponibilité.
-- Gestion des demandes de prêt et des réservations.
-- Validation automatique ou manuelle des demandes selon les règles métier et le score de fiabilité.
-- Gestion des durées de prêt et détection des conflits de réservation.
-- Notifications et rappels automatiques concernant les échéances et les retards.
-- Retour des équipements avec contrôle via QR Code.
-- Checklist de restitution et possibilité d'ajouter des photos.
-- Déclaration et suivi des incidents.
-- Gestion de la maintenance et des diagnostics techniques.
+### 💳 Axe 2 : Location Externe (Clients)
+- **Comptes clients vérifiés** : Inscription avec validation d'identité (`CIN`, `Passeport`, `KBIS`), gestion des coordonnées et historique complet.
+- **Catalogue & Recommandations IA** : Filtrage avancé, calendrier de disponibilité temps réel et moteur de recommandations sémantiques (`sentence-transformers` + `scikit-learn`).
+- **Tarification dynamique & Devis** : Calculateur temps réel avec remises dégressives selon la durée, frais de livraison, **TVA (2 %)** et **caution (30 % HT)**.
+- **Contractualisation & Signature électronique** : Assistant en 4 étapes avec lecture du contrat, signature manuscrite sur **Canvas HTML5** (`PNG base64`) et sécurisation par token backend.
+- **Paiement en ligne & Facturation automatique** :
+  - Paiement sécurisé via **Stripe** (`PaymentIntent` + Webhook) en Dinars Tunisiens (**DT**).
+  - Génération automatique de factures PDF (`FACT-YYYYMM-XXXX`) et envoi par email.
+- **Suivi financier, Réclamations & Pénalités** :
+  - Gestion des retards et dégradations avec calcul automatique des pénalités et reçus PDF.
+  - Workflow de contestation de pénalités, demande de prolongation et réclamation pour non-livraison.
 
-### 💳 2. Gestion des Locations Externes
-
-- Inscription et gestion des comptes clients.
-- Vérification des documents d'identité et des informations client.
-- Catalogue des équipements avec disponibilité.
-- Système de recommandations d'équipements.
-- Génération de devis selon la durée et les conditions de location.
-- Gestion des remises, frais de livraison, TVA et caution.
-- Génération et gestion des contrats de location.
-- Signature électronique manuscrite.
-- Paiement en ligne via Stripe.
-- Génération automatique des factures PDF.
-- Gestion des retards, pénalités et dégradations.
-- Gestion des demandes de prolongation et des contestations.
-
-### 🧠 3. Fonctionnalités Intelligentes
-
-- **Score de fiabilité utilisateur** : évaluation du comportement de l'utilisateur selon différents critères liés aux locations et aux restitutions.
-- **Système de recommandation** : suggestion d'équipements adaptés aux besoins des clients.
-- **Gestion du cycle de vie des équipements** : suivi des équipements de leur acquisition jusqu'à leur retrait.
-- **Analyse décisionnelle** : tableau de bord contenant des indicateurs de performance et des statistiques.
-- **Assistant chatbot IA** : assistant permettant d'interagir avec les informations de la plateforme et d'obtenir des réponses à partir des données disponibles.
+### 🧠 Fonctionnalités Innovantes Transversales
+- **Système de Scoring Utilisateur (0–100)** : Évaluation continue de la fiabilité (respect des délais, état de restitution, fréquence d'utilisation, communication) influençant les privilèges et alertes d'abus.
+- **Gestion du Cycle de Vie & Score d'Obsolescence** : Suivi complet (Acquisition → Location → Maintenance → Reconditionnement → Retrait) avec alertes automatiques lorsque les coûts de maintenance dépassent 50 % de la valeur d'achat.
+- **Tableau de Bord Décisionnel (BI & Analytics)** : KPIs opérationnels et financiers, taux d'occupation, équipements sous-exploités, analyse des retards et exports.
+- **Assistant Chatbot IA (RAG + Llama 3)** : Chatbot intégré interrogeant les données en direct du catalogue et des tarifs via **Ollama (Llama 3)** avec mode fallback hors-ligne.
 
 ---
 
 ## 👥 Acteurs & Rôles
 
-| Rôle | Responsabilités |
-|---|---|
-| **Administrateur** | Gestion des utilisateurs, rôles, configuration et administration globale de la plateforme. |
-| **Responsable IT** | Gestion du parc, validation des demandes, suivi des locations, retours, pénalités et maintenance. |
-| **Technicien** | Diagnostic des incidents, suivi des interventions et gestion de la maintenance. |
-| **Employé** | Consultation du catalogue interne, demandes de prêt et suivi des locations. |
-| **Client externe** | Consultation du catalogue, demandes de location, contrats, paiements, factures et réclamations. |
+| Rôle | Description |
+| :--- | :--- |
+| **Administrateur (`admin`)** | Gestion globale des utilisateurs, employés, rôles, facturation et configuration |
+| **Responsable IT (`responsable_it`)** | Validation des locations internes/externes, scan QR retour, suivi des retards, pénalités, maintenance et BI |
+| **Technicien (`technicien`)** | Prise en charge des maintenances planifiées et rédaction des diagnostics techniques |
+| **Employé (`employee`)** | Consultation du catalogue interne, soumission de demandes de prêt et suivi du score personnel |
+| **Client Externe (`client`)** | Demande de location externe, signature électronique de contrat, paiement Stripe, factures et réclamations |
 
 ---
 
-## 🛠️ Technologies Utilisées
+## 🛠️ Stack Technique
 
-### Frontend
-
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- Zustand
-- TanStack React Query
-- TanStack Table
-- Recharts
-- jsPDF
-- HTML5 QR Code
-- Stripe.js
-
-### Backend
-
-- Python 3.11
-- Django
-- Django REST Framework
-- SimpleJWT
-- Django Channels
-- Daphne
-
-### Base de Données & Services
-
-- PostgreSQL
-- Redis
-- Celery
-- Celery Beat
-
-### Intelligence Artificielle
-
-- Sentence Transformers
-- Scikit-learn
-- Ollama
-- Llama 3
-- Retrieval-Augmented Generation (RAG)
-
-### Autres
-
-- Stripe API
-- ReportLab
-- WebSockets
-- Git & GitHub
+| Couche | Technologies utilisées |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS v4, Zustand, TanStack React Query & Table, Recharts, jsPDF, `html5-qrcode`, `@stripe/stripe-js` |
+| **Backend** | Python 3.11, Django 4.2, Django REST Framework, SimpleJWT, Django Channels & Daphne (WebSockets) |
+| **Base de données** | PostgreSQL |
+| **Tâches asynchrones** | Celery + Celery Beat + Redis |
+| **Paiement & PDF** | Stripe API (`PaymentIntent` & Webhooks), ReportLab |
+| **IA & Recommandations** | `sentence-transformers`, `scikit-learn`, Ollama (`llama3` + RAG) |
 
 ---
 
-## 🏗️ Architecture du Projet
+## 📁 Structure du Projet
 
 ```text
-smart-it-equipment-rental/
-│
-├── smart-it-equipment-rental-Back/
+pfe_final/
+├── pfe-BackFinal/          # API REST Django, WebSockets, Celery & logique métier
 │   ├── apps/
-│   │   ├── analytics/
-│   │   ├── authentication/
-│   │   ├── catalog/
-│   │   ├── location_externe/
-│   │   ├── location_interne/
-│   │   ├── notifications/
-│   │   ├── scoring/
-│   │   └── users/
-│   │
-│   └── config/
-│       ├── settings/
-│       ├── urls.py
-│       ├── asgi.py
-│       └── celery.py
+│   │   ├── analytics/          # KPIs, BI & reporting
+│   │   ├── authentication/     # JWT, inscription, vérification email OTP, reset password
+│   │   ├── catalog/            # Équipements, QR codes, disponibilité, IA recommandations
+│   │   ├── location_externe/   # Devis, contrats, signature, Stripe, factures, pénalités
+│   │   ├── location_interne/   # Prêts employés, retours QR, diagnostics & maintenance
+│   │   ├── notifications/      # Notifications temps réel (Channels) & alertes Celery
+│   │   ├── scoring/            # Calcul & historique du score de fiabilité
+│   │   └── users/              # Profils, rôles & gestion des utilisateurs
+│   └── config/                 # Configuration Django, ASGI, Celery & URLs
 │
-├── smart-it-equipment-rental-FrontFinal/
-│   └── src/
-│       ├── pages/
-│       ├── components/
-│       ├── services/
-│       ├── hooks/
-│       └── store/
-│
-├── .gitignore
-└── README.md
+└── pfe-FrontFinal/         # Application Web React + TypeScript (Vite)
+    └── src/
+        ├── pages/              # Interfaces par rôle (admin, it-manager, technician, employee, client)
+        ├── components/         # Composants UI, ChatBot RAG, DevisCard, Factures
+        ├── services/           # Clients Axios & appels API
+        ├── hooks/              # WebSockets & calendrier disponibilité
+        └── store/              # État global (Zustand)
 ```
 
 ---
 
-## ⚙️ Installation & Configuration
+## ⚙️ Installation & Démarrage Rapide
 
-### Prérequis
-
-Avant de lancer le projet, assurez-vous d'avoir installé :
-
-- Python 3.11
-- Node.js et npm
-- PostgreSQL
-- Redis (pour les tâches asynchrones et les notifications)
-
-### 1️⃣ Installation du Backend
+### 1. Backend (`pfe-BackFinal`)
 
 ```bash
-cd smart-it-equipment-rental-Back
-
-# Création de l'environnement virtuel
+cd pfe-BackFinal
 python -m venv venv
-```
-
-**Windows (PowerShell)**
-
-```powershell
-venv\Scripts\Activate
-```
-
-**Linux / macOS**
-
-```bash
+# Windows :
+venv\Scripts\activate
+# Linux / macOS :
 source venv/bin/activate
-```
 
-Installation des dépendances :
-
-```bash
 pip install -r requirements.txt
-```
-
-Configuration des variables d'environnement :
-
-```bash
 cp .env.example .env
-```
+# Renseigner vos identifiants PostgreSQL, Stripe, Email et Redis dans .env
 
-Configurez les variables nécessaires dans le fichier `.env` (base de données, email, Stripe, Redis et autres services).
-
-Initialisation de la base de données et démarrage du serveur :
-
-```bash
 python manage.py migrate
 python manage.py runserver
 ```
 
-Le backend sera accessible à l'adresse :
-
-```text
-http://127.0.0.1:8000/
-```
-
-### 2️⃣ Installation du Frontend
-
-Dans un nouveau terminal :
-
+*(Optionnel — tâches planifiées & WebSockets)* :
 ```bash
-cd smart-it-equipment-rental-FrontFinal
-
-npm install
-```
-
-Configurez les variables d'environnement du frontend dans votre fichier `.env`, selon la configuration du projet.
-
-Lancement de l'application :
-
-```bash
-npm run dev
-```
-
-Le frontend sera accessible à l'adresse :
-
-```text
-http://localhost:5173/
-```
-
-### 3️⃣ Services Asynchrones (Optionnel)
-
-Pour les tâches planifiées, les notifications et les fonctionnalités nécessitant Celery et Redis, lancez Redis puis exécutez :
-
-**Celery Worker**
-
-```bash
+# Celery Worker & Beat (nécessite Redis actif)
 celery -A config worker -l info
-```
-
-**Celery Beat**
-
-```bash
 celery -A config beat -l info
 ```
 
-> Ces services nécessitent une configuration Redis fonctionnelle et une configuration Celery adaptée au projet.
+### 2. Frontend (`pfe-FrontFinal`)
 
----
+```bash
+cd pfe-FrontFinal
+npm install
+cp .env.example .env
+# Configurer VITE_API_URL, VITE_WS_URL, VITE_STRIPE_PUBLIC_KEY et VITE_OLLAMA_URL
 
-## 🔐 Sécurité
+npm run dev
+```
 
-- Les informations sensibles doivent être configurées dans des variables d'environnement.
-- Les fichiers `.env` ne doivent jamais être publiés sur GitHub.
-- Les documents personnels et fichiers uploadés par les utilisateurs ne doivent pas être inclus dans le dépôt public.
-- Les clés API, mots de passe et identifiants doivent rester privés.
-
----
-
-
-
----
-
-## 👨‍💻 Auteur
-
-Développé dans le cadre d'un Projet de Fin d'Études.
-
+L'application frontend est accessible par défaut sur `http://localhost:5173` et l'API backend sur `http://localhost:8000`.
