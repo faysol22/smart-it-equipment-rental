@@ -94,13 +94,12 @@ const AdminEmployeesPage: React.FC = () => {
       setLoading(false);
     }
   };
-
-  const stats = {
-    total: users.length,
-    admins: users.filter(u => u.role?.name === 'admin').length,
-    it: users.filter(u => u.role?.name === 'responsable_it').length,
-    techs: users.filter(u => u.role?.name === 'technicien').length,
-  };
+const stats = {
+  total: users.length,
+  admins: users.filter(u => u.role_name === 'admin').length,
+  it: users.filter(u => u.role_name === 'responsable_it').length,
+  techs: users.filter(u => u.role_name === 'technicien').length,
+};
 
   const handleUpdate = async (userId: number, payload: any) => {
     setLoading(true);

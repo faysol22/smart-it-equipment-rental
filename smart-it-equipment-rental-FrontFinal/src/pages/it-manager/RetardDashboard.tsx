@@ -247,7 +247,7 @@ export default function RetardDashboardPage() {
                     return (
                       <tr key={`${r.type}-${r.location_id}`} className={cn("transition-colors group border-b border-slate-50", cfg.rowBg)}>
                         <td className="px-6 py-4">
-                          <Badge variant={r.type === 'EXTERNE' ? 'indigo' : 'secondary'} className="text-[9px] font-black tracking-widest">
+                          <Badge variant={r.type === 'EXTERNE' ? 'indigo' : 'slate'} className="text-[9px] font-black tracking-widest">
                             {r.type}
                           </Badge>
                         </td>

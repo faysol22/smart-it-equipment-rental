@@ -175,10 +175,10 @@ const ChatBot: React.FC = () => {
 
   const isClient = user?.role === 'CLIENT';
   
-  // Extract a clean name (not the full email)
-  const rawName = (user?.firstName && user?.lastName)
-    ? `${user.firstName} ${user.lastName}`
-    : (user?.firstName || user?.username || user?.email?.split('@')[0] || '');
+// Extract a clean name (not the full email)
+const rawName = (user?.firstName && user?.lastName)
+  ? `${user.firstName} ${user.lastName}`
+  : (user?.firstName || user?.email?.split('@')[0] || '');
     
   // Capitalize first letter
   const userName = rawName.charAt(0).toUpperCase() + rawName.slice(1);

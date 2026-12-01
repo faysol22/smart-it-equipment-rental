@@ -140,7 +140,7 @@ async function fetchUserRentals(): Promise<string> {
  */
 async function fetchNotifications(): Promise<string> {
   return safeCall(
-    () => notificationService.getMesNotifications({ page_size: 5 }),
+    () => notificationService.getMesNotifications({ per_page: 5 }).then((data) => ({ data })),
     (data) => {
       const items = data.results || data;
       if (!items?.length) return 'Aucune notification récente.';

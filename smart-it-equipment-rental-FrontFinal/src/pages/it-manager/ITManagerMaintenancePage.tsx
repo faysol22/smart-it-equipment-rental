@@ -153,18 +153,25 @@ export default function ITManagerMaintenancePage() {
           { key: "valide", label: "Validés" },
           { key: "rejete", label: "Rejetés" },
         ].map(f => (
-          <button
-            key={f.key}
-            onClick={() => setFilter(f.key)}
-            style={{
-              padding: "9px 18px", borderRadius: "12px", border: "none", cursor: "pointer",
-              fontWeight: 700, fontSize: "13px", transition: "all 0.2s",
-              background: filter === f.key ? "#0f172a" : "#fff",
-              color: filter === f.key ? "#fff" : "#64748b",
-              boxShadow: filter === f.key ? "0 4px 12px rgba(15,23,42,0.2)" : "none",
-              border: filter === f.key ? "none" : "1px solid #e2e8f0",
-            }}
-          >
+      <button
+  key={f.key}
+  onClick={() => setFilter(f.key)}
+  style={{
+    padding: "9px 18px",
+    borderRadius: "12px",
+    cursor: "pointer",
+    fontWeight: 700,
+    fontSize: "13px",
+    transition: "all 0.2s",
+    background: filter === f.key ? "#0f172a" : "#fff",
+    color: filter === f.key ? "#fff" : "#64748b",
+    boxShadow: filter === f.key
+      ? "0 4px 12px rgba(15,23,42,0.2)"
+      : "none",
+    border: filter === f.key ? "none" : "1px solid #e2e8f0",
+  }}
+>
+          
             {f.label}
           </button>
         ))}

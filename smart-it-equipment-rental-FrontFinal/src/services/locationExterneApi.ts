@@ -64,6 +64,7 @@ export interface LocationExterneItem {
   nb_equipements: number;
   noms_equipements?: string;
   photo_url?: string;
+  assigned_equipment_photo?: string;
   montant_ttc: string;
   montant_caution: string;
   contrat_signe: boolean;
